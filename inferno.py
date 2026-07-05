@@ -14,7 +14,7 @@ import pyautogui
 from pynput.keyboard import Key, Controller
 import cohere # type: ignore
 
-cohere_client = cohere.Client("vfne52cLmsYu3nK3V5WM6IMcBPV4SRB85nvTXdJI")  
+cohere_client = cohere.Client("YOUR_COHERE_API_KEY")  
 engine = pyttsx3.init('sapi5')
 voices = engine.getProperty('voices')
 engine.setProperty('voice', voices[0].id)
@@ -145,7 +145,7 @@ def process_commands():
 
         elif 'weather' in query or "temperature" in query:
             b = query.split()
-            get_weather(b[-1], '12e69e03d54260cfb21527cd22de99b8')
+            get_weather(b[-1], "YOUR_OPENWEATHER_API_KEY")
 
         elif 'the time' in query:
             str_time = datetime.datetime.now().strftime("%H:%M:%S")
@@ -170,8 +170,8 @@ def process_commands():
 
         elif 'instagram' in query:
             L = instaloader.Instaloader()
-            L.login('vallabh_.25', '#1Vallabh1#')
-            profile = instaloader.Profile.from_username(L.context, 'vallabh_.25')
+            L.login('Instagram_username', 'Instagram_password')
+            profile = instaloader.Profile.from_username(L.context, 'Instagram_username')
             text_area.insert(END, f"Username: " + profile.username)
             text_area.insert(END, f"\nFull Name: " + profile.full_name)
             text_area.insert(END, f"\nBiography: " + profile.biography)
